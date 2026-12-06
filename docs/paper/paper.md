@@ -29,10 +29,10 @@ MLIPs such as MACE [@batatia2023mace] and benchmarks such as WBM/Matbench Discov
 
 # Architecture and Key Capabilities
 
-1. **Universal FinOps Cascade & Sample-Size Gate (`universal_cascade.py`, `sample_size_planner.py`):** Pure-stdlib routing (`1.72 us/op` single, `8.27 ms`/10k batch; NumPy `10.80 ms`), exact Clopper-Pearson bounds [@clopper1934], Conformal Risk Control [@angelopoulos2024conformal], Kish cluster design-effect planning approximations alongside conservative independent-cluster Clopper-Pearson upper bounds, Neyman-Pearson calibration, Ville/Hoeffding e-process drift monitors, and `< 120`-token `compact_agent_digest`.
-2. **Real-Time Physics Interceptor (`physics_interceptor.py`):** `TrajectoryEarlyStopper` (`5x`–`20x` step savings with exact triclinic minimum-image steric checks and explicit separation between certified global-Lipschitz bounds and heuristic local-force extrapolation aborts), trapezoidal line-integral non-conservative force gate (`|dE + int F.dx| > tol`), ASE [@larsen2017ase] `RhombusCascadeCalculator`, `@cascade_guard`, and `TamperEvidentHashChainLedger`.
+1. **Universal FinOps Cascade & Sample-Size Gate (`universal_cascade.py`, `sample_size_planner.py`):** Pure-stdlib routing (`1.72 us/op` single, `8.27 ms`/10k batch; NumPy `10.80 ms`), exact Clopper-Pearson bounds [@clopper1934], Conformal Risk Control [@angelopoulos2024conformal], Kish cluster design-effect planning approximations alongside conservative independent-cluster Clopper-Pearson upper bounds (defaulting to worst-case min(k, G) unless caller-supplied sample-to-cluster mappings are hashed and checked for exact group-count consistency), Neyman-Pearson calibration, Ville/Hoeffding e-process drift monitors, and `< 120`-token `compact_agent_digest`.
+2. **Real-Time Physics Interceptor (`physics_interceptor.py`):** `TrajectoryEarlyStopper` (`5x`–`20x` step savings with lattice-reduced 27-neighbor triclinic minimum-image steric checks and explicit separation between caller-supplied global-Lipschitz lower bounds (conditional on unverified external bounds) and heuristic local-force extrapolation aborts), trapezoidal line-integral non-conservative force gate (`|dE + int F.dx| > tol`), ASE [@larsen2017ase] `RhombusCascadeCalculator`, `@cascade_guard`, and `TamperEvidentHashChainLedger`.
 3. **Vectorized Transport & Epistemic Qualification (`rhombus/transport/`, `epistemic_qualification.py`):** `171.1x` per-edge 3D-tensor outward-rounded `nextafter` segment bounds, `7.0x` faster `csgraph` 3D periodic homology (`not_first_gate`), chunk-streamed $O(|T|)$ `v2` composition-bucket overlap auditing over `.jsonl`/`.jsonl.gz` (rejecting legacy `v1` SQLite), and bidirectional VASP `INCAR`/`OUTCAR` `LCLIMB=.TRUE.` qualification.
-4. **CI & Deterministic Reproduction (`cli.py`, `reporting.py`, `paper_repro.py`):** Global `--format {json,markdown,sarif}` (SARIF `2.1.0`), `< 140 ms` cold start, and `rhombus reproduce-paper` verifying canonical SHA-256 receipts (`0207`–`0228`) to regenerate Tables 1–4 and optionally execute live hardware-attributed Table 5 kernel benchmarks (`run_benchmarks_live=True`).
+4. **CI & Deterministic Reproduction (`cli.py`, `reporting.py`, `paper_repro.py`):** Global `--format {json,markdown,sarif}` (SARIF `2.1.0`), `< 140 ms` cold start, and `rhombus reproduce-paper` verifying canonical SHA-256 receipts (`0207`–`0228`) to regenerate Tables 1–4 and optionally execute live single-machine Table 5 microbenchmarks with hardware metadata and explicit optional-dependency skip reporting (`run_benchmarks_live=True`).
 
 # Reproducible Benchmarks and Finite-Sample Status
 
@@ -42,5 +42,9 @@ MLIPs such as MACE [@batatia2023mace] and benchmarks such as WBM/Matbench Discov
 # Epistemic Guardrails and Limitations
 
 All outputs preserve `claim_authorized = False`, `unseen_generalization_claimed = False`, `hamiltonian_physics_qualified = False`, and `scientific_status = "SCIENTIFIC_NO_GO_ABSTAIN"`. Upstream `MPTrj`/`sAlex` training lineage is unattested.
+
+# AI Usage Disclosure
+
+In accordance with JOSS editorial policy, generative AI assistants (large language models) were used during software engineering iterations, regression test drafting, red-team code auditing, and manuscript editing. All scientific specifications, epistemic guardrails, statistical invariants, local test executions, release packaging, and final editorial decisions were independently reviewed, verified, and approved by the author (Wontae Kim), who assumes full responsibility for the software and manuscript.
 
 # References
