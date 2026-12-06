@@ -33,7 +33,7 @@ def test_lipschitz_certified_vs_heuristic_abort() -> None:
     st_c = TrajectoryEarlyStopper(energy_ceiling_eV=0.5, trust_radius_remaining_A=0.4, certified_lipschitz_bound_eV_A=2.0, min_steps_before_lipschitz_prune=1)
     r_c = st_c.observe_step(energy_eV=2.0, forces_eV_per_A=[[0.5, 0.0, 0.0]], positions_A=[[0.0, 0.0, 0.0]])
     assert r_c["reason_code"] == "ABORT_LIPSCHITZ_LOWER_BOUND_EXCEEDED"
-    assert r_c["details"]["mathematically_certified_lower_bound"] is True
+    assert r_c["details"]["conditional_mathematical_bound"] is True and r_c["details"]["caller_bound_verified"] is False
 
 
 def test_cluster_cp_kish_disclosure_streaming_and_live_table5(tmp_path: Path) -> None:

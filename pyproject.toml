@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rhombus-materials"
-version = "1.0.4"
+version = "1.0.5"
 description = "Fail-closed scientific evidence verification, leak-free crystal benchmarks, and equal-budget selective cascade routing"
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -42,7 +42,7 @@ atomistic = [
     "pyyaml>=6.0.1",
 ]
 mcp = [
-    "mcp>=1.0.4",
+    "mcp>=1.0.5",
     "pydantic>=2.0.0",
     "jsonschema>=4.0.0",
 ]

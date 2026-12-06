@@ -10,7 +10,7 @@ def test_cluster_cp_gate_blocks_unverified_bypass_and_accepts_verified_mapping()
     assert res["release_sample_size_gate"] == "HOLD_PUBLIC_RELEASE_INSUFFICIENT_SAMPLE_SIZE"
     recs = [{"sample_id": f"s{i}", "cluster_id": "c0" if i < 8 else f"c{i % 80}", "is_error": i < 8} for i in range(180)]
     ok = audit_cohort_sample_size_readiness(cohort_id="verified", observed_total_n=200, observed_accepted_n=180, observed_severe_errors_k=8, observed_disjoint_groups=80, sample_cluster_records=recs, target_risk_alpha=0.10, confidence_delta=0.05, min_disjoint_groups=75)
-    assert ok["cluster_gate_mode"] == "VERIFIED_SAMPLE_CLUSTER_MAPPING" and ok["cluster_cp_error_clusters_used"] == 1 and len(ok["cluster_mapping_sha256"]) == 64
+    assert ok["cluster_gate_mode"] == "CALLER_SUPPLIED_SAMPLE_CLUSTER_MAPPING_HASHED" and ok["cluster_cp_error_clusters_used"] == 1 and len(ok["cluster_mapping_sha256"]) == 64
     assert ok["release_sample_size_gate"] == "READY_FOR_FINITE_SAMPLE_DISCLOSURE"
 
 def test_triclinic_mic_unimodular_basis_invariance_and_lipschitz_provenance() -> None:

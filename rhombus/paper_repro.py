@@ -1,6 +1,6 @@
 """Deterministic paper table reproduction & SHA-256 receipt verifier (0229)."""
 from __future__ import annotations
-import hashlib, os, platform, sys, time
+import hashlib, os, platform, statistics, sys, time
 from pathlib import Path
 from typing import Any
 from rhombus._safe_io import loads_strict_json, read_regular_nofollow
@@ -42,7 +42,7 @@ def _live_t5(root: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     st = [{"energy_eV": 2.5 + 0.5 * (0.8 * 0.92 ** s) ** 2, "forces_eV_per_A": [[-(0.8 * 0.92 ** s), 0.0, 0.0], [0.0, 0.0, 0.0]], "positions_A": [[0.8 * 0.92 ** s, 0.0, 0.0], [3.0, 0.0, 0.0]]} for s in range(40)]
     tr = audit_trajectory_stream_payload({"trajectory_id": "bench", "energy_ceiling_eV": 0.8, "trust_radius_remaining_A": 0.4, "steps": st})
     from rhombus.reporting import format_cli_payload
-    t_r0 = time.perf_counter(); format_cli_payload(tr, fmt="sarif", subcommand="audit-trajectory"); r_ms = (time.perf_counter() - t_r0) * 1e3
+    format_cli_payload(tr, fmt="sarif", subcommand="audit-trajectory"); _rs = [(time.perf_counter(), format_cli_payload(tr, fmt="sarif", subcommand="audit-trajectory"), time.perf_counter()) for _ in range(5)]; _rt = [(c - a) * 1e3 for a, _, c in _rs]; r_ms = statistics.median(_rt)
     seg_val, seg_mode = "SKIPPED_NO_ATOMISTIC", "SKIPPED_MISSING_OPTIONAL_DEPENDENCY"
     try:
         from rhombus.transport.certified_segment_bound import reproduce_diagonal_edge_counterexample
