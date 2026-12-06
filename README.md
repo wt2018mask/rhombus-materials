@@ -53,3 +53,7 @@ pytest -q
 
 If you use Rhombus in your research, please cite it using [`CITATION.cff`](CITATION.cff) (Author: **Wontae Kim**, ORCID: `0009-0008-2776-7486`).
 Licensed under **Apache-2.0** ([`LICENSE`](LICENSE)); third-party software (`ASE` LGPL-2.1) and dataset (`CC BY 4.0`, `MIT`) notices are documented in [`NOTICE`](NOTICE).
+
+## Documentation & Provenance
+- **API & Tutorial:** [`docs/API_AND_TUTORIAL.md`](docs/API_AND_TUTORIAL.md)
+- **Release Provenance:** Clean Apache-2.0 open-core export from private R&D verification checkpoints (`0207`–`0231`).
