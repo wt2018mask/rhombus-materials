@@ -50,6 +50,7 @@ def audit_cohort_sample_size_readiness(*, cohort_id: str, observed_total_n: int,
     a = _pr(target_risk_alpha, "alpha"); d = _pr(confidence_delta, "delta"); mc = _pr(min_coverage, "mcov", lo0=True, hi1=True)
     cov = observed_accepted_n / observed_total_n; emp = (observed_severe_errors_k / observed_accepted_n) if observed_accepted_n > 0 else None
     cp_hi = clopper_pearson_upper_bound(observed_severe_errors_k, observed_accepted_n, d) if observed_accepted_n > 0 else 1.0
+    if dataset_manifest_sha256 is not None and (not isinstance(dataset_manifest_sha256, str) or len(dataset_manifest_sha256) != 64 or any(c not in "0123456789abcdef" for c in dataset_manifest_sha256)): raise ValueError("INVALID_DATASET_MANIFEST_SHA256")
     cm_sha = None; cm_mode = "CONSERVATIVE_WORST_CASE_UNATTESTED"
     if sample_cluster_records is not None:
         if len(sample_cluster_records) != observed_accepted_n: raise ValueError("SAMPLE_CLUSTER_RECORDS_COUNT_MISMATCH")

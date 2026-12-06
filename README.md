@@ -9,8 +9,8 @@ Machine-learning interatomic potentials (MLIPs) and high-throughput crystal scre
 | Capability | CLI / Python API | Verified Guarantee |
 |:---|:---|:---|
 | **FinOps Cascade & Power** | `rhombus cascade-gate` / `sample-size-plan` | Exact Clopper-Pearson (item & conservative cluster-level) + Kish planning disclosure |
-| **Physics Interceptor** | `rhombus audit-trajectory` / `RhombusCascadeCalculator` | Exact triclinic MIC steric check, certified Lipschitz vs. heuristic abort, curl gate, SHA-256 ledger |
-| **NEB & CI-NEB Audit** | `rhombus audit-neb` / `qualify-vasp-neb` | Zero-label scrub, exact triclinic MIC; catches `||F_perp||` illusions & verifies `LCLIMB=.TRUE.` |
+| **Physics Interceptor** | `rhombus audit-trajectory` / `RhombusCascadeCalculator` | Lattice-reduced 27-neighbor triclinic MIC steric check, certified Lipschitz vs. heuristic abort, curl gate, SHA-256 ledger |
+| **NEB & CI-NEB Audit** | `rhombus audit-neb` / `qualify-vasp-neb` | Zero-label scrub, lattice-reduced 27-neighbor triclinic MIC; catches `||F_perp||` illusions & verifies `LCLIMB=.TRUE.` |
 | **Split & v2 Overlap** | `rhombus split-structures` / `audit-overlap-v2` | Multi-ID graph split & O(|T|) streaming v2 composition audit (rejects legacy v1 SQLite) |
 | **Path & 3D Bounds** | `rhombus segment-bound` (`--polyline-json`) | Outward `nextafter` interval B&B & `csgraph` MST 3D bounds (`hamiltonian_physics_qualified = False`) |
 | **Paper Repro & CI** | `rhombus reproduce-paper` / `--format {json,markdown,sarif}` | Verifies 8 SHA-256 receipts, reproduces Tables 1-4 & live-benchmarked Table 5; SARIF `2.1.0` |

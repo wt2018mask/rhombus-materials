@@ -32,13 +32,19 @@ def _live_t5(root: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     from rhombus.validation.universal_cascade import decide_universal_cascade_batch, decide_universal_cascade_single, load_frozen_cascade_contract
     from rhombus.validation.physics_interceptor import audit_trajectory_stream_payload
     import importlib.metadata as _im
-    env = {"python": sys.version.split()[0], "platform": platform.platform(), "processor": platform.processor(), "cpu_count": os.cpu_count(), "numpy": _im.version("numpy") if "numpy" in sys.modules else None}
+    def _pv(n: str) -> str | None:
+        try: return _im.version(n)
+        except Exception: return None
+    def _med(fn, n: int = 5) -> float:
+        fn(); ts = [(time.perf_counter(), fn(), time.perf_counter()) for _ in range(n)]
+        return statistics.median([(c - a) * 1e3 for a, _, c in ts])
+    env = {"python": sys.version.split()[0], "platform": platform.platform(), "processor": platform.processor(), "cpu_count": os.cpu_count(), "numpy": _pv("numpy"), "scipy": _pv("scipy"), "benchmark_repeats": 5}
     c = load_frozen_cascade_contract(root / "data/development/universal_cascade_0222_default_contract_v1.json")
     t0 = time.perf_counter()
     for _ in range(500): decide_universal_cascade_single(c, item_id="w", fast_score=0.3, fast_uncertainty=0.1)
     su = (time.perf_counter() - t0) * 1e6 / 500.0
     b = [{"item_id": f"b-{i}", "fast_score": 0.25, "fast_uncertainty": (i % 100) / 200.0} for i in range(10000)]
-    t1 = time.perf_counter(); decide_universal_cascade_batch(c, b, summary_only=True, force_stdlib=True); pm = (time.perf_counter() - t1) * 1e3
+    pm = _med(lambda: decide_universal_cascade_batch(c, b, summary_only=True, force_stdlib=True))
     st = [{"energy_eV": 2.5 + 0.5 * (0.8 * 0.92 ** s) ** 2, "forces_eV_per_A": [[-(0.8 * 0.92 ** s), 0.0, 0.0], [0.0, 0.0, 0.0]], "positions_A": [[0.8 * 0.92 ** s, 0.0, 0.0], [3.0, 0.0, 0.0]]} for s in range(40)]
     tr = audit_trajectory_stream_payload({"trajectory_id": "bench", "energy_ceiling_eV": 0.8, "trust_radius_remaining_A": 0.4, "steps": st})
     from rhombus.reporting import format_cli_payload
