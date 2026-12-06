@@ -8,7 +8,9 @@ tags:
   - finite-sample risk control
   - reproducibility
 authors:
-  - name: Rhombus Contributors
+  - name: Wontae Kim
+    orcid: 0009-0008-2776-7486
+    corresponding: true
     affiliation: 1
 affiliations:
   - name: Independent Research Software Engineering
