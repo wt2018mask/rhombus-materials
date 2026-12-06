@@ -1,0 +1,36 @@
+{
+  "archive_sha256_bindings": {
+    "mace_mp_0_fast": "f1b6b185556b9729d4dacaa0db22922352426fe059c4c3fdb4f9fb1a3ce89911",
+    "mace_mpa_0_slow": "8b6ae303e9dad595d10d449ba8b23f80aae377b537a94d5da84c98e895f75fd6",
+    "wbm_summary": "adbdd8b24086d4888195d8894c77f6d5fb29ce33bbb5d7d3898b4d79e964dc54"
+  },
+  "claim_authorized": false,
+  "cohort_accounting": {
+    "calibration_dev_disjoint_groups": 107120,
+    "calibration_dev_rows": 107829,
+    "eligible_unique_prototype_rows": 215488,
+    "excluded_rows": {
+      "unique_prototype_false_duplicates": 41475
+    },
+    "heldout_eval_rows": 107659,
+    "total_wbm_rows": 256963
+  },
+  "contract_canonical_sha256": "d510f804182f3026149a109fa70290871513ae535e774d79392d8f072e0df3de",
+  "frozen_policy": {
+    "confidence_delta": 0.05,
+    "cross_model_disagreement_abstain_tau_eV_per_atom": 0.2,
+    "fast_accept_uncertainty_tau": 0.55555556,
+    "fast_hull_margin_eV_per_atom": 0.04,
+    "fast_model": "MACE-MP-0 (4.69M)",
+    "min_coverage": 0.8,
+    "slow_hull_abstain_margin_eV_per_atom": 0.02,
+    "slow_model": "MACE-MPA-0 (9.06M)",
+    "target_risk_alpha": 0.05
+  },
+  "non_conflation_notice": "Distinct from FP-DeErr DIRECTIONAL_DISCRETE_BARRIER (n_accepted=43, U_CP=20.04% domain-held).",
+  "observable": "THERMODYNAMIC_CONVEX_HULL_STABILITY_CLASSIFICATION",
+  "observable_definition": "I(e_above_hull_mp2020_corrected_ppd_mp <= 0 eV/atom)",
+  "schema_version": "rhombus-0228-wbm-hull-cascade-gate0-contract-v1",
+  "scientific_status": "SCIENTIFIC_NO_GO_ABSTAIN",
+  "unseen_generalization_claimed": false
+}

@@ -1,0 +1,121 @@
+{
+  "cohort_and_split_binding": {
+    "calibration_dev_clean_rows": 49,
+    "calibration_dev_groups": 37,
+    "calibration_dev_rows": 53,
+    "clean_single_li_direct_pathways": 98,
+    "concerted_or_rearranged_direct_pathways": 8,
+    "disjoint_connected_component_groups": 73,
+    "eligible_li_pathways": 106,
+    "excluded_li_pathways": [
+      {
+        "pathway_key": "19991|1",
+        "reason": "EXCLUDED_ORIENTATION_UNRESOLVED",
+        "reduced_formula": "Li55La24Zr16O96"
+      },
+      {
+        "pathway_key": "247216|199",
+        "reason": "EXCLUDED_ORIENTATION_UNRESOLVED",
+        "reduced_formula": "Li35Cu6(B2O5)12"
+      },
+      {
+        "pathway_key": "32326|103",
+        "reason": "EXCLUDED_COLLAPSED_DFT_ENDPOINTS",
+        "reduced_formula": "Li55V4Ge8(PO16)4"
+      }
+    ],
+    "excluded_na_carrier_pathways": 45,
+    "heldout_eval_clean_rows": 49,
+    "heldout_eval_groups": 36,
+    "heldout_eval_rows": 53,
+    "heldout_eval_sealed": true,
+    "manifest_rows_sha256": "49446416b032fd68517bd8a6c5aa5391ac3efbf2a61ca832ba813378c9c69a8f",
+    "split_manifest_file_sha256": "aebd5cd234c0be36761dc771e8f694972267d5bfab44c96bde25b0049a282088",
+    "split_manifest_path": "data/development/fp_deerr_0210_zero_label_split_manifest_v1.json",
+    "target_energies_read": false,
+    "total_provider_pathways": 154
+  },
+  "contract_canonical_sha256": "b27e93132cba84b9f1acb45163d46d304cc781cce3f59991a854b83fa5fdf195",
+  "decision_authority": "OWNER_APPROVED_GATE0_DIRECT_FREEZE_0210",
+  "frozen_baselines_and_comparators": [
+    {
+      "arm_id": "MACE_MP_0_SMALL_FROZEN_SINGLE_MODEL",
+      "checkpoint_attestation": "LOCAL_BYTES_MATCH_ENCCS_REFERENCE_NOT_UPSTREAM_SIGNED",
+      "checkpoint_sha256": "2ddb079cee0e131eaaf6912ba581b394551ead283e95c99cfe78c605d10b5736",
+      "role": "STRONG_FROZEN_SINGLE_MODEL_BASELINE",
+      "size_bytes": 32581838,
+      "training_overlap": "UNKNOWN_HOST_ICSD_OVERLAP_POSSIBLE_MPTRJ_UNATTESTED"
+    },
+    {
+      "arm_id": "MACE_MPA_0_MEDIUM_FROZEN_SINGLE_MODEL",
+      "checkpoint_attestation": "LOCAL_BYTES_MATCH_RHOMBUS_0200_PIN_NOT_UPSTREAM_SIGNED",
+      "checkpoint_sha256": "75428afe3a1d7d8062e19bcaabd5c433623cabf308242ec9fb493e38604fb638",
+      "role": "STRONG_FROZEN_SINGLE_MODEL_BASELINE",
+      "size_bytes": 79462305,
+      "training_overlap": "UNKNOWN_HOST_ICSD_OVERLAP_POSSIBLE_MPTRJ_SALEX_UNATTESTED"
+    },
+    {
+      "arm_id": "STATIC_PAIRWISE_BVSE_G0G1_SEGMENT_DIAGNOSTIC",
+      "checkpoint_attestation": "DETERMINISTIC_CODE_PARAMETER_TABLE_UNQUALIFIED",
+      "checkpoint_sha256": null,
+      "role": "CHEAP_DOMAIN_HEURISTIC_AND_G0G1_EDGE_COMPARATOR",
+      "size_bytes": null,
+      "training_overlap": "NO_MLIP_PRETRAINING_OWNER_CONSTANTS_UNQUALIFIED"
+    },
+    {
+      "arm_id": "CONSTANT_CALIBRATION_MEDIAN_NO_INFO",
+      "checkpoint_attestation": "CALIBRATION_SPLIT_FIT_ONLY_ZERO_HELDOUT_ACCESS",
+      "checkpoint_sha256": null,
+      "role": "NO_INFORMATION_CALIBRATION_ONLY_COMPARATOR",
+      "size_bytes": null,
+      "training_overlap": "NONE_SYNTACTIC_NULL_BASELINE"
+    }
+  ],
+  "gate_state": {
+    "converged_saddle_reference_status": "REFERENCE_INADMISSIBLE",
+    "execution_authorized": false,
+    "gate0_scoped_status": "FROZEN_FOR_DIRECTIONAL_DISCRETE_BARRIER_SOLO_BENCHMARK",
+    "global_scientific_status": "SCIENTIFIC_NO_GO_ABSTAIN",
+    "production_status": "PRODUCTION_OFF"
+  },
+  "observable_contract": {
+    "basis": "per_cell",
+    "disqualification_reason": "REGULAR_NEB_PERP_FORCE_ONLY_NO_CLIMBING_IMAGE_SADDLE_OR_RAW_VASP_LOGS",
+    "disqualified_observable": "CONVERGED_DFT_NEB_FORWARD_BARRIER",
+    "primary_definition": "max(E_images)-E_initial",
+    "primary_observable": "DIRECTIONAL_DISCRETE_BARRIER",
+    "secondary_definition": "max(E_images)-min(E_images)",
+    "secondary_sensitivity_observable": "DISCRETE_IMAGE_SPAN",
+    "unit": "eV"
+  },
+  "schema_version": "rhombus-0210-fp-deerr-gate0-frozen-contract-v1",
+  "selective_decision_protocol": {
+    "all_abstain_is_failure": true,
+    "decisions": [
+      "ACCEPT",
+      "ABSTAIN",
+      "REQUEST_HIGHER_FIDELITY"
+    ],
+    "failed_or_over_budget_runs_remain_in_denominator": true,
+    "heldout_one_shot_rule": "CALIBRATE_ON_CALIBRATION_DEV_ONLY_SCORE_HELDOUT_EVAL_ONCE",
+    "owner_preregistered_thresholds": {
+      "equal_compute_cpu_seconds_cap_per_pathway": 240.0,
+      "equal_compute_model_evaluations_cap_per_pathway": 400,
+      "equal_compute_wall_seconds_cap_per_pathway": 120.0,
+      "maximum_false_accept_risk": 0.1,
+      "minimum_coverage": 0.3,
+      "severe_error_delta_eV": 0.15
+    },
+    "uncertainty_estimator": "GROUP_CLUSTER_BOOTSTRAP_AND_PAIRED_PERMUTATION_95CI",
+    "win_condition": "PAIRED_LOWER_FALSE_ACCEPT_RISK_AT_MATCHED_COVERAGE_OR_HIGHER_COVERAGE_AT_PREREGISTERED_RISK_CEILING_EQUAL_BUDGET"
+  },
+  "source_binding": {
+    "audit_receipt_0207_canonical_sha256": "e781ec268443ca474b1d0398dfa1f671722477a3cc9cab9f6ecce8f31d583ce7",
+    "doi": "10.6084/m9.figshare.33332610.v2",
+    "gzip_md5": "3792d0da39de58397efd430c2537d19a",
+    "gzip_sha256": "7f73b8d3b1f8167c67393f35bf1eebeb5dce87f831a2377cfc1af74f1ce3012e",
+    "license": "CC-BY-4.0",
+    "license_scope": "REFERENCE_EVALUATION",
+    "uncompressed_json_sha256": "7d48d1b75033dedc013ec7b31bd9cc94604f7bbf3eb5528a8a87b6ebadac7a2c"
+  }
+}

@@ -1,0 +1,20 @@
+Rhombus
+Copyright 2026 Rhombus Contributors
+
+This product includes software developed by the Rhombus Contributors and licensed
+under the Apache License, Version 2.0 (see LICENSE).
+
+Third-Party Runtime Dependencies (Dynamic Python Import Only):
+- NumPy, SciPy, Pandas, scikit-learn, spglib: BSD-style permissive licenses.
+- Pymatgen, SMACT, PyYAML, MCP Python SDK, Pydantic, jsonschema: MIT / permissive licenses.
+- Atomic Simulation Environment (ASE) & ase-db-backends: LGPL-2.1-or-later. Rhombus
+  invokes ASE strictly as an unmodified external Python package via standard dynamic
+  imports and does not vendor or statically embed ASE source code.
+
+External Scientific Reference Datasets (Data Rights Distinct from Software License):
+- FP-DeErr Ion Migration NEB Dataset (DOI: 10.6084/m9.figshare.33332610.v2 and
+  10.6084/m9.figshare.32221506.v1): Licensed by its authors under Creative Commons
+  Attribution 4.0 International (CC BY 4.0). Raw dataset archives are not distributed
+  inside the Rhombus Python wheel; derived audit metadata receipts retain full DOI
+  and CC BY 4.0 attribution.
+- Matbench Discovery & WBM Benchmark Summary / MACE Discovery Receipts (Janosh Riebesell et al., MIT License): Raw archives are not distributed inside the Rhombus wheel; derived 0228 summary receipts retain full attribution.

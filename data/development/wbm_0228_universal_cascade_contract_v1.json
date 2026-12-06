@@ -1,0 +1,21 @@
+{
+  "calibration_accepted_n": 95372,
+  "calibration_errors_k": 4306,
+  "calibration_n": 107829,
+  "claim_authorized": false,
+  "clopper_pearson_upper_risk": 0.04627092,
+  "confidence_delta": 0.05,
+  "conformal_upper_risk": 0.04515953,
+  "contract_canonical_sha256": "1e764f3053c157d9d47683d80fcde82c34f19623ab5e469ae875b3b2e732c77a",
+  "contract_id": "RHOMBUS-0228-WBM-HULL-CASCADE-V1",
+  "domain_tag": "THERMODYNAMIC_CONVEX_HULL_STABILITY_CLASSIFICATION",
+  "fast_accept_uncertainty_tau": 0.55555556,
+  "fast_cost_unit": 1.0,
+  "min_coverage": 0.8,
+  "risk_bound_certified": true,
+  "schema_version": "rhombus-0222-universal-cascade-contract-v1",
+  "scientific_status": "SCIENTIFIC_NO_GO_ABSTAIN",
+  "slow_cost_unit": 5.0,
+  "slow_disagreement_abstain_tau": 0.2,
+  "target_risk_alpha": 0.05
+}

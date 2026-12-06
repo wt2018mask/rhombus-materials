@@ -1,0 +1,169 @@
+{
+  "benchmark_freeze_authorized": false,
+  "distinct_li_icsd_count": 79,
+  "distinct_li_reduced_formula_groups": 74,
+  "doi": "10.6084/m9.figshare.33332610.v2",
+  "figshare_metadata_sha256": "a78925be59fdda9e96749657358caf1f0448e9e5b6eac787ed66f0bddefb2dc4",
+  "flagged_li_pathways": [
+    {
+      "dft_primary_disp_A": 1.9255,
+      "dft_secondary_disp_A": 1.8289,
+      "hop_class": "CONCERTED_OR_HOST_REARRANGED_LI_HOP",
+      "icsd_id": "144313",
+      "interior_max_perp_force_eV_A": 0.0442,
+      "interior_max_raw_force_eV_A": 0.0728,
+      "orientation_relation": "direct",
+      "pathway_key": "144313|126",
+      "reduced_formula": "Li23P4(Se5I)4"
+    },
+    {
+      "dft_primary_disp_A": 2.173,
+      "dft_secondary_disp_A": 0.731,
+      "hop_class": "EXCLUDED_ORIENTATION_UNRESOLVED",
+      "icsd_id": "19991",
+      "interior_max_perp_force_eV_A": 0.0391,
+      "interior_max_raw_force_eV_A": 0.1256,
+      "orientation_relation": "unresolved",
+      "pathway_key": "19991|1",
+      "reduced_formula": "Li55La24Zr16O96"
+    },
+    {
+      "dft_primary_disp_A": 4.6457,
+      "dft_secondary_disp_A": 0.883,
+      "hop_class": "CONCERTED_OR_HOST_REARRANGED_LI_HOP",
+      "icsd_id": "245978",
+      "interior_max_perp_force_eV_A": 0.036,
+      "interior_max_raw_force_eV_A": 0.193,
+      "orientation_relation": "direct",
+      "pathway_key": "245978|5",
+      "reduced_formula": "Cs24Li15Br40"
+    },
+    {
+      "dft_primary_disp_A": 3.7431,
+      "dft_secondary_disp_A": 1.6579,
+      "hop_class": "CONCERTED_OR_HOST_REARRANGED_LI_HOP",
+      "icsd_id": "245989",
+      "interior_max_perp_force_eV_A": 0.043,
+      "interior_max_raw_force_eV_A": 0.0936,
+      "orientation_relation": "direct",
+      "pathway_key": "245989|27",
+      "reduced_formula": "Cs4Li11I16"
+    },
+    {
+      "dft_primary_disp_A": 4.56,
+      "dft_secondary_disp_A": 1.6968,
+      "hop_class": "CONCERTED_OR_HOST_REARRANGED_LI_HOP",
+      "icsd_id": "245989",
+      "interior_max_perp_force_eV_A": 0.0262,
+      "interior_max_raw_force_eV_A": 0.1112,
+      "orientation_relation": "direct",
+      "pathway_key": "245989|54",
+      "reduced_formula": "Cs4Li11I16"
+    },
+    {
+      "dft_primary_disp_A": 0.4178,
+      "dft_secondary_disp_A": 0.3506,
+      "hop_class": "EXCLUDED_ORIENTATION_UNRESOLVED",
+      "icsd_id": "247216",
+      "interior_max_perp_force_eV_A": 0.034,
+      "interior_max_raw_force_eV_A": 0.0491,
+      "orientation_relation": "unresolved",
+      "pathway_key": "247216|199",
+      "reduced_formula": "Li35Cu6(B2O5)12"
+    },
+    {
+      "dft_primary_disp_A": 0.0235,
+      "dft_secondary_disp_A": 0.0223,
+      "hop_class": "EXCLUDED_COLLAPSED_DFT_ENDPOINTS",
+      "icsd_id": "32326",
+      "interior_max_perp_force_eV_A": 0.0448,
+      "interior_max_raw_force_eV_A": 0.0452,
+      "orientation_relation": "direct",
+      "pathway_key": "32326|103",
+      "reduced_formula": "Li55V4Ge8(PO16)4"
+    },
+    {
+      "dft_primary_disp_A": 2.7736,
+      "dft_secondary_disp_A": 2.2785,
+      "hop_class": "CONCERTED_OR_HOST_REARRANGED_LI_HOP",
+      "icsd_id": "32326",
+      "interior_max_perp_force_eV_A": 0.0533,
+      "interior_max_raw_force_eV_A": 0.1879,
+      "orientation_relation": "direct",
+      "pathway_key": "32326|98",
+      "reduced_formula": "Li55V4Ge8(PO16)4"
+    },
+    {
+      "dft_primary_disp_A": 5.2599,
+      "dft_secondary_disp_A": 1.6414,
+      "hop_class": "CONCERTED_OR_HOST_REARRANGED_LI_HOP",
+      "icsd_id": "32594",
+      "interior_max_perp_force_eV_A": 0.0562,
+      "interior_max_raw_force_eV_A": 0.5805,
+      "orientation_relation": "direct",
+      "pathway_key": "32594|2",
+      "reduced_formula": "Li11Al12(SiO4)12"
+    },
+    {
+      "dft_primary_disp_A": 1.7389,
+      "dft_secondary_disp_A": 0.931,
+      "hop_class": "CONCERTED_OR_HOST_REARRANGED_LI_HOP",
+      "icsd_id": "49564",
+      "interior_max_perp_force_eV_A": 0.049,
+      "interior_max_raw_force_eV_A": 0.1096,
+      "orientation_relation": "direct",
+      "pathway_key": "49564|17",
+      "reduced_formula": "Li3(Mo3S4)2"
+    },
+    {
+      "dft_primary_disp_A": 1.8941,
+      "dft_secondary_disp_A": 1.5952,
+      "hop_class": "CONCERTED_OR_HOST_REARRANGED_LI_HOP",
+      "icsd_id": "71471",
+      "interior_max_perp_force_eV_A": 0.0527,
+      "interior_max_raw_force_eV_A": 0.1973,
+      "orientation_relation": "direct",
+      "pathway_key": "71471|3",
+      "reduced_formula": "Li15V4(As2O9)4"
+    }
+  ],
+  "gzip_md5": "3792d0da39de58397efd430c2537d19a",
+  "gzip_sha256": "7f73b8d3b1f8167c67393f35bf1eebeb5dce87f831a2377cfc1af74f1ce3012e",
+  "li_hop_classification_counts": {
+    "CLEAN_SINGLE_LI_DIRECT_HOP": 98,
+    "CONCERTED_OR_HOST_REARRANGED_LI_HOP": 8,
+    "EXCLUDED_COLLAPSED_DFT_ENDPOINTS": 1,
+    "EXCLUDED_ORIENTATION_UNRESOLVED": 2
+  },
+  "li_pathway_count": 109,
+  "license": "CC-BY-4.0",
+  "merged_multi_icsd_pairs": [
+    [
+      "127400",
+      "147920"
+    ],
+    [
+      "48649",
+      "48650"
+    ]
+  ],
+  "na_pathway_count": 45,
+  "observable_admissibility": {
+    "CONVERGED_DFT_NEB_FORWARD_BARRIER": "INADMISSIBLE_REGULAR_NEB_NO_CI_SADDLE_OR_RAW_VASP_LOGS",
+    "DIRECTIONAL_DISCRETE_BARRIER": "CANDIDATE_FOR_DIRECT_NONCOLLAPSED_LI_SUBSET_PENDING_FREEZE",
+    "DISCRETE_IMAGE_SPAN": "CANDIDATE_FOR_NONCOLLAPSED_LI_SUBSET_PENDING_FREEZE"
+  },
+  "perp_force_le_0p055_count": 107,
+  "production_authorized": false,
+  "raw_force_le_0p055_count": 2,
+  "readme_md5": "c40187d3c135e2d02b385aa4f82d1d2a",
+  "readme_sha256": "9fd5a599da38401b8accd088bb4337b8fc8f6c4776ba310cd7b46cb2c8b19b8b",
+  "schema_version": "rhombus-0207-fp-deerr-target-free-audit-v1",
+  "scientific_status": "SCIENTIFIC_NO_GO_ABSTAIN",
+  "scrubbed_image_energy_entries": 1078,
+  "structure_matcher_li_clusters": 82,
+  "target_energies_read": false,
+  "total_pathways": 154,
+  "training_exposure_status": "UNKNOWN_HOST_ICSD_OVERLAP_POSSIBLE_MPTRJ_SALEX_UNATTESTED",
+  "uncompressed_json_sha256": "7d48d1b75033dedc013ec7b31bd9cc94604f7bbf3eb5528a8a87b6ebadac7a2c"
+}

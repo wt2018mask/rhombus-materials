@@ -1,0 +1,21 @@
+{
+  "calibration_accepted_n": 180,
+  "calibration_errors_k": 8,
+  "calibration_n": 200,
+  "claim_authorized": false,
+  "clopper_pearson_upper_risk": 0.07876179,
+  "confidence_delta": 0.05,
+  "conformal_upper_risk": 0.04972376,
+  "contract_canonical_sha256": "9301ef06e5c6accd014006347a68b4ac31c32713dfc616af187b968d94d40cce",
+  "contract_id": "RHOMBUS-0222-DEFAULT-FINOPS-CASCADE-V1",
+  "domain_tag": "DOMAIN_GENERAL_FAST_TO_SLOW_ROUTER",
+  "fast_accept_uncertainty_tau": 0.25,
+  "fast_cost_unit": 1.0,
+  "min_coverage": 0.5,
+  "risk_bound_certified": true,
+  "schema_version": "rhombus-0222-universal-cascade-contract-v1",
+  "scientific_status": "SCIENTIFIC_NO_GO_ABSTAIN",
+  "slow_cost_unit": 5.0,
+  "slow_disagreement_abstain_tau": 0.1,
+  "target_risk_alpha": 0.1
+}

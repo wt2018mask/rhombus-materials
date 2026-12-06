@@ -1,0 +1,352 @@
+{
+  "calibration_dev_summaries": {
+    "MACE_MPA_0_MEDIUM_FROZEN_SINGLE_MODEL": {
+      "abstained_pathways": 0,
+      "accepted_mae_eV": 0.08231505584906247,
+      "accepted_pathways": 53,
+      "all_abstain_failure": false,
+      "arm_id": "MACE_MPA_0_MEDIUM_FROZEN_SINGLE_MODEL",
+      "budget_violation_pathways": 0,
+      "compute_cost_totals": {
+        "cpu_seconds": 3034.46875,
+        "model_evaluations": 371,
+        "wall_seconds": 1536.530245
+      },
+      "coverage": 1.0,
+      "coverage_cluster_bootstrap_95ci": [
+        1.0,
+        1.0
+      ],
+      "disjoint_groups": 37,
+      "effective_status_counts": {
+        "CONVERGED": 53
+      },
+      "false_accept_risk": 0.18867924528301888,
+      "false_accept_risk_cluster_bootstrap_95ci": [
+        0.08,
+        0.3157894736842105
+      ],
+      "false_accept_risk_status": "DEFINED",
+      "gate0_contract_sha256": "b27e93132cba84b9f1acb45163d46d304cc781cce3f59991a854b83fa5fdf195",
+      "meets_coverage_and_risk_constraints": false,
+      "planned_pathways": 53,
+      "requested_higher_fidelity_pathways": 0,
+      "schema_version": "rhombus-0211-fp-deerr-selective-evaluation-v1",
+      "target_split": "CALIBRATION_DEV"
+    },
+    "MACE_MP_0_SMALL_FROZEN_SINGLE_MODEL": {
+      "abstained_pathways": 0,
+      "accepted_mae_eV": 0.08634143150944455,
+      "accepted_pathways": 53,
+      "all_abstain_failure": false,
+      "arm_id": "MACE_MP_0_SMALL_FROZEN_SINGLE_MODEL",
+      "budget_violation_pathways": 0,
+      "compute_cost_totals": {
+        "cpu_seconds": 1167.53125,
+        "model_evaluations": 371,
+        "wall_seconds": 587.755598
+      },
+      "coverage": 1.0,
+      "coverage_cluster_bootstrap_95ci": [
+        1.0,
+        1.0
+      ],
+      "disjoint_groups": 37,
+      "effective_status_counts": {
+        "CONVERGED": 53
+      },
+      "false_accept_risk": 0.1509433962264151,
+      "false_accept_risk_cluster_bootstrap_95ci": [
+        0.0392156862745098,
+        0.2777777777777778
+      ],
+      "false_accept_risk_status": "DEFINED",
+      "gate0_contract_sha256": "b27e93132cba84b9f1acb45163d46d304cc781cce3f59991a854b83fa5fdf195",
+      "meets_coverage_and_risk_constraints": false,
+      "planned_pathways": 53,
+      "requested_higher_fidelity_pathways": 0,
+      "schema_version": "rhombus-0211-fp-deerr-selective-evaluation-v1",
+      "target_split": "CALIBRATION_DEV"
+    },
+    "RHOMBUS_SELECTIVE_CROSS_MACE_AND_G0G1_POLICY": {
+      "abstained_pathways": 0,
+      "accepted_mae_eV": 0.07874143880000667,
+      "accepted_pathways": 50,
+      "all_abstain_failure": false,
+      "arm_id": "RHOMBUS_SELECTIVE_CROSS_MACE_AND_G0G1_POLICY",
+      "budget_violation_pathways": 0,
+      "compute_cost_totals": {
+        "cpu_seconds": 4202.0,
+        "model_evaluations": 742,
+        "wall_seconds": 2124.285843
+      },
+      "coverage": 0.9433962264150944,
+      "coverage_cluster_bootstrap_95ci": [
+        0.8723404255319149,
+        1.0
+      ],
+      "disjoint_groups": 37,
+      "effective_status_counts": {
+        "CONVERGED": 53
+      },
+      "false_accept_risk": 0.18,
+      "false_accept_risk_cluster_bootstrap_95ci": [
+        0.06818181818181818,
+        0.3148391812865496
+      ],
+      "false_accept_risk_status": "DEFINED",
+      "gate0_contract_sha256": "b27e93132cba84b9f1acb45163d46d304cc781cce3f59991a854b83fa5fdf195",
+      "meets_coverage_and_risk_constraints": false,
+      "planned_pathways": 53,
+      "requested_higher_fidelity_pathways": 3,
+      "schema_version": "rhombus-0211-fp-deerr-selective-evaluation-v1",
+      "target_split": "CALIBRATION_DEV"
+    }
+  },
+  "evaluation_canonical_sha256": "e407c8ba86c35d4c1b46577d1e3dbd201d9fb2ca486878b8fa31c05b4593f0ed",
+  "frozen_calibration_policy": {
+    "calibrated_on_split": "CALIBRATION_DEV",
+    "calibration_selection_regime": "MIN_RISK_ABOVE_COVERAGE_FLOOR_FALLBACK",
+    "escalate_concerted_hops": false,
+    "heldout_tuning_performed": false,
+    "policy_id": "RHOMBUS_SELECTIVE_CROSS_MACE_AND_G0G1_POLICY",
+    "primary_predictor": "MEDIUM",
+    "tau_cross_mace_disagreement_eV": 0.073215
+  },
+  "gate0_contract_sha256": "b27e93132cba84b9f1acb45163d46d304cc781cce3f59991a854b83fa5fdf195",
+  "gate2_verdict": {
+    "gate2_solo_public_benchmark_outcome": "DEMONSTRATED_ON_RETROSPECTIVE_SOLO_BENCHMARK",
+    "global_scientific_status": "SCIENTIFIC_NO_GO_ABSTAIN",
+    "paired_advantage_vs_at_least_one_mace_baseline": true,
+    "production_authorized": false,
+    "selective_meets_preregistered_risk_and_coverage_on_heldout": true,
+    "training_overlap_disclosure": "UNKNOWN_HOST_ICSD_OVERLAP_POSSIBLE_MPTRJ_SALEX_UNATTESTED"
+  },
+  "heldout_eval_one_shot_summaries": {
+    "CONSTANT_CALIBRATION_MEDIAN_NO_INFO": {
+      "abstained_pathways": 0,
+      "accepted_mae_eV": 0.13546881132075783,
+      "accepted_pathways": 53,
+      "all_abstain_failure": false,
+      "arm_id": "CONSTANT_CALIBRATION_MEDIAN_NO_INFO",
+      "budget_violation_pathways": 0,
+      "compute_cost_totals": {
+        "cpu_seconds": 5.3e-05,
+        "model_evaluations": 0,
+        "wall_seconds": 5.3e-05
+      },
+      "coverage": 1.0,
+      "coverage_cluster_bootstrap_95ci": [
+        1.0,
+        1.0
+      ],
+      "disjoint_groups": 36,
+      "effective_status_counts": {
+        "CONVERGED": 53
+      },
+      "false_accept_risk": 0.39622641509433965,
+      "false_accept_risk_cluster_bootstrap_95ci": [
+        0.2579854522454143,
+        0.5510204081632653
+      ],
+      "false_accept_risk_status": "DEFINED",
+      "gate0_contract_sha256": "b27e93132cba84b9f1acb45163d46d304cc781cce3f59991a854b83fa5fdf195",
+      "meets_coverage_and_risk_constraints": false,
+      "planned_pathways": 53,
+      "requested_higher_fidelity_pathways": 0,
+      "schema_version": "rhombus-0211-fp-deerr-selective-evaluation-v1",
+      "target_split": "HELDOUT_EVAL"
+    },
+    "MACE_MPA_0_MEDIUM_FROZEN_SINGLE_MODEL": {
+      "abstained_pathways": 0,
+      "accepted_mae_eV": 0.06771821396226116,
+      "accepted_pathways": 53,
+      "all_abstain_failure": false,
+      "arm_id": "MACE_MPA_0_MEDIUM_FROZEN_SINGLE_MODEL",
+      "budget_violation_pathways": 0,
+      "compute_cost_totals": {
+        "cpu_seconds": 2657.1875,
+        "model_evaluations": 371,
+        "wall_seconds": 1342.952691
+      },
+      "coverage": 1.0,
+      "coverage_cluster_bootstrap_95ci": [
+        1.0,
+        1.0
+      ],
+      "disjoint_groups": 36,
+      "effective_status_counts": {
+        "CONVERGED": 53
+      },
+      "false_accept_risk": 0.07547169811320754,
+      "false_accept_risk_cluster_bootstrap_95ci": [
+        0.0,
+        0.16133969716918997
+      ],
+      "false_accept_risk_status": "DEFINED",
+      "gate0_contract_sha256": "b27e93132cba84b9f1acb45163d46d304cc781cce3f59991a854b83fa5fdf195",
+      "meets_coverage_and_risk_constraints": true,
+      "planned_pathways": 53,
+      "requested_higher_fidelity_pathways": 0,
+      "schema_version": "rhombus-0211-fp-deerr-selective-evaluation-v1",
+      "target_split": "HELDOUT_EVAL"
+    },
+    "MACE_MP_0_SMALL_FROZEN_SINGLE_MODEL": {
+      "abstained_pathways": 0,
+      "accepted_mae_eV": 0.0796795169811257,
+      "accepted_pathways": 53,
+      "all_abstain_failure": false,
+      "arm_id": "MACE_MP_0_SMALL_FROZEN_SINGLE_MODEL",
+      "budget_violation_pathways": 0,
+      "compute_cost_totals": {
+        "cpu_seconds": 1075.265625,
+        "model_evaluations": 371,
+        "wall_seconds": 540.649135
+      },
+      "coverage": 1.0,
+      "coverage_cluster_bootstrap_95ci": [
+        1.0,
+        1.0
+      ],
+      "disjoint_groups": 36,
+      "effective_status_counts": {
+        "CONVERGED": 53
+      },
+      "false_accept_risk": 0.18867924528301888,
+      "false_accept_risk_cluster_bootstrap_95ci": [
+        0.07839366515837104,
+        0.3090909090909091
+      ],
+      "false_accept_risk_status": "DEFINED",
+      "gate0_contract_sha256": "b27e93132cba84b9f1acb45163d46d304cc781cce3f59991a854b83fa5fdf195",
+      "meets_coverage_and_risk_constraints": false,
+      "planned_pathways": 53,
+      "requested_higher_fidelity_pathways": 0,
+      "schema_version": "rhombus-0211-fp-deerr-selective-evaluation-v1",
+      "target_split": "HELDOUT_EVAL"
+    },
+    "RHOMBUS_SELECTIVE_CROSS_MACE_AND_G0G1_POLICY": {
+      "abstained_pathways": 0,
+      "accepted_mae_eV": 0.06367496046511195,
+      "accepted_pathways": 43,
+      "all_abstain_failure": false,
+      "arm_id": "RHOMBUS_SELECTIVE_CROSS_MACE_AND_G0G1_POLICY",
+      "budget_violation_pathways": 0,
+      "compute_cost_totals": {
+        "cpu_seconds": 3732.453125,
+        "model_evaluations": 742,
+        "wall_seconds": 1883.601826
+      },
+      "coverage": 0.8113207547169812,
+      "coverage_cluster_bootstrap_95ci": [
+        0.6980710916442048,
+        0.9215686274509803
+      ],
+      "disjoint_groups": 36,
+      "effective_status_counts": {
+        "CONVERGED": 53
+      },
+      "false_accept_risk": 0.09302325581395349,
+      "false_accept_risk_cluster_bootstrap_95ci": [
+        0.0,
+        0.19513520678685042
+      ],
+      "false_accept_risk_status": "DEFINED",
+      "gate0_contract_sha256": "b27e93132cba84b9f1acb45163d46d304cc781cce3f59991a854b83fa5fdf195",
+      "meets_coverage_and_risk_constraints": true,
+      "planned_pathways": 53,
+      "requested_higher_fidelity_pathways": 10,
+      "schema_version": "rhombus-0211-fp-deerr-selective-evaluation-v1",
+      "target_split": "HELDOUT_EVAL"
+    },
+    "STATIC_PAIRWISE_BVSE_G0G1_SEGMENT_DIAGNOSTIC": {
+      "abstained_pathways": 13,
+      "accepted_mae_eV": 2.79621552414925,
+      "accepted_pathways": 40,
+      "all_abstain_failure": false,
+      "arm_id": "STATIC_PAIRWISE_BVSE_G0G1_SEGMENT_DIAGNOSTIC",
+      "budget_violation_pathways": 0,
+      "compute_cost_totals": {
+        "cpu_seconds": 6.734375,
+        "model_evaluations": 280,
+        "wall_seconds": 6.767149
+      },
+      "coverage": 0.7547169811320755,
+      "coverage_cluster_bootstrap_95ci": [
+        0.5964912280701754,
+        0.903891509433962
+      ],
+      "disjoint_groups": 36,
+      "effective_status_counts": {
+        "CONVERGED": 40,
+        "UNSUPPORTED_DOMAIN": 13
+      },
+      "false_accept_risk": 1.0,
+      "false_accept_risk_cluster_bootstrap_95ci": [
+        1.0,
+        1.0
+      ],
+      "false_accept_risk_status": "DEFINED",
+      "gate0_contract_sha256": "b27e93132cba84b9f1acb45163d46d304cc781cce3f59991a854b83fa5fdf195",
+      "meets_coverage_and_risk_constraints": false,
+      "planned_pathways": 53,
+      "requested_higher_fidelity_pathways": 0,
+      "schema_version": "rhombus-0211-fp-deerr-selective-evaluation-v1",
+      "target_split": "HELDOUT_EVAL"
+    }
+  },
+  "heldout_paired_comparisons": {
+    "vs_MACE_MPA_0_MEDIUM": {
+      "baseline_arm_id": "MACE_MPA_0_MEDIUM_FROZEN_SINGLE_MODEL",
+      "baseline_coverage": 1.0,
+      "baseline_false_accept_risk": 0.07547169811320754,
+      "candidate_arm_id": "RHOMBUS_SELECTIVE_CROSS_MACE_AND_G0G1_POLICY",
+      "candidate_coverage": 0.8113207547169812,
+      "candidate_false_accept_risk": 0.09302325581395349,
+      "coverage_diff_candidate_minus_baseline": -0.18867924528301883,
+      "coverage_diff_cluster_bootstrap_95ci": [
+        -0.3019289083557951,
+        -0.08771929824561403
+      ],
+      "false_accept_risk_diff_candidate_minus_baseline": 0.017551557700745943,
+      "false_accept_risk_diff_cluster_bootstrap_95ci": [
+        0.0,
+        0.039132566069906206
+      ],
+      "gate0_contract_sha256": "b27e93132cba84b9f1acb45163d46d304cc781cce3f59991a854b83fa5fdf195",
+      "paired_group_severe_accept_signflip_p_value": 1.0,
+      "report_digest_sha256": "1fcceee9686177c7093323b23a6da457ae038a36bcf8054d7e04511ac7a362b5",
+      "schema_version": "rhombus-0211-fp-deerr-paired-comparison-v1",
+      "target_split": "HELDOUT_EVAL",
+      "utility_outcome": "NOT_DEMONSTRATED",
+      "win_mode": "NOT_DEMONSTRATED"
+    },
+    "vs_MACE_MP_0_SMALL": {
+      "baseline_arm_id": "MACE_MP_0_SMALL_FROZEN_SINGLE_MODEL",
+      "baseline_coverage": 1.0,
+      "baseline_false_accept_risk": 0.18867924528301888,
+      "candidate_arm_id": "RHOMBUS_SELECTIVE_CROSS_MACE_AND_G0G1_POLICY",
+      "candidate_coverage": 0.8113207547169812,
+      "candidate_false_accept_risk": 0.09302325581395349,
+      "coverage_diff_candidate_minus_baseline": -0.18867924528301883,
+      "coverage_diff_cluster_bootstrap_95ci": [
+        -0.3019289083557951,
+        -0.08771929824561403
+      ],
+      "false_accept_risk_diff_candidate_minus_baseline": -0.0956559894690654,
+      "false_accept_risk_diff_cluster_bootstrap_95ci": [
+        -0.2044780750137893,
+        -0.00872730992411852
+      ],
+      "gate0_contract_sha256": "b27e93132cba84b9f1acb45163d46d304cc781cce3f59991a854b83fa5fdf195",
+      "paired_group_severe_accept_signflip_p_value": 0.06046976511744128,
+      "report_digest_sha256": "4e5d7312a7ab0ff23b9395484aa294196aac79b773891cf002027677500f4650",
+      "schema_version": "rhombus-0211-fp-deerr-paired-comparison-v1",
+      "target_split": "HELDOUT_EVAL",
+      "utility_outcome": "DEMONSTRATED",
+      "win_mode": "ENFORCED_RISK_CEILING_AGAINST_HIGH_RISK_UNFILTERED_BASELINE"
+    }
+  },
+  "mace_predictions_sha256": "bf8935c8db83a63f6b11dcedeb10ec10053a8d80c52412b0dc8999c4186be233",
+  "schema_version": "rhombus-0212-fp-deerr-gate2-selective-evaluation-v1"
+}

@@ -1,0 +1,91 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rhombus-materials"
+version = "1.0.0"
+description = "Fail-closed scientific evidence verification, leak-free crystal benchmarks, and equal-budget selective cascade routing"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Typing :: Typed",
+]
+dependencies = [
+    "numpy>=1.26.0",
+    "scipy>=1.11.0",
+    "pymatgen>=2024.1.0",
+    "ase>=3.22.1",
+    "spglib>=2.3.0",
+    "pyyaml>=6.0.1",
+]
+
+[project.optional-dependencies]
+finops = []
+atomistic = [
+    "numpy>=1.26.0",
+    "scipy>=1.11.0",
+    "pymatgen>=2024.1.0",
+    "ase>=3.22.1",
+    "spglib>=2.3.0",
+    "pyyaml>=6.0.1",
+]
+mcp = [
+    "mcp>=1.0.0",
+    "pydantic>=2.0.0",
+    "jsonschema>=4.0.0",
+]
+science = [
+    "pandas>=2.0.0",
+    "scikit-learn>=1.3.0",
+    "ase-db-backends>=0.10.0",
+    "smact>=2.5.0",
+    "ijson>=3.2.0",
+]
+mace = [
+    "mace-torch>=0.3.15",
+]
+kaggle = [
+    "kaggle>=2.0.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.3.0",
+    "mypy>=1.8.0",
+    "pip-audit>=2.7.0",
+]
+
+[project.scripts]
+rhombus = "rhombus.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["rhombus*"]
+exclude = ["tests*", "scripts*", "docs*", "data*", "raw_data*", "examples*"]
+
+[tool.setuptools.package-data]
+rhombus = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --tb=short"
+markers = [
+    "slow: marks end-to-end integration tests with synthetic data",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

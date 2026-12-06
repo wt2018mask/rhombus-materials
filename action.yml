@@ -1,0 +1,52 @@
+name: "Rhombus Verification & FinOps Cascade Gate"
+description: "Fail-closed scientific dataset forensics, non-conservative trajectory audit, and 2-stage FinOps cascade router (JSON/Markdown/SARIF)."
+author: "Rhombus Contributors"
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  subcommand:
+    description: "Rhombus CLI subcommand (e.g., cascade-gate, audit-neb, audit-trajectory, split-structures, segment-bound, roadmap-status)"
+    required: true
+    default: "roadmap-status"
+  args:
+    description: "CLI arguments passed to the selected subcommand"
+    required: false
+    default: ""
+  install-profile:
+    description: "Installation profile: stdlib-core (zero deps, instant) or atomistic (full numpy/scipy/pymatgen/ase)"
+    required: false
+    default: "stdlib-core"
+  python-version:
+    description: "Python 3.11+ interpreter version"
+    required: false
+    default: "3.11"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install Rhombus
+      shell: bash
+      run: |
+        set -euo pipefail
+        if [ "${{ inputs.install-profile }}" = "stdlib-core" ]; then
+          python -m pip install --no-deps "${{ github.action_path }}"
+        else
+          python -m pip install "${{ github.action_path }}"
+        fi
+
+    - name: Execute Rhombus Guardrail
+      shell: bash
+      env:
+        RHOMBUS_SUBCMD: ${{ inputs.subcommand }}
+        RHOMBUS_ARGS: ${{ inputs.args }}
+      run: |
+        set -euo pipefail
+        # shellcheck disable=SC2086
+        rhombus "$RHOMBUS_SUBCMD" $RHOMBUS_ARGS
