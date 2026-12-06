@@ -21,7 +21,7 @@ bibliography: paper.bib
 
 # Summary
 
-`Rhombus` (`v1.0.0`, Apache-2.0) is a fail-closed Python verification SDK, CLI (`rhombus`), GitHub Action (`action.yml`), and read-only `stdio` MCP server for computational materials science and agentic workflows. It combines zero-label dataset forensics, leak-free crystal splitting, a certified two-stage fast-to-slow FinOps cascade router with exact Clopper-Pearson and Conformal Risk Control bounds, a real-time physics trajectory interceptor with non-conservative force detection and SHA-256 hash-chained ledgers, and C-vectorized outward-rounded interval segment and 3D periodic homology kernels.
+`Rhombus` (`v1.0.1`, Apache-2.0) is a fail-closed Python verification SDK, CLI (`rhombus`), GitHub Action (`action.yml`), and read-only `stdio` MCP server for computational materials science and agentic workflows. It combines zero-label dataset forensics, leak-free crystal splitting, a certified two-stage fast-to-slow FinOps cascade router with exact Clopper-Pearson and Conformal Risk Control bounds, a real-time physics trajectory interceptor with non-conservative force detection and SHA-256 hash-chained ledgers, and C-vectorized outward-rounded interval segment and 3D periodic homology kernels.
 
 # Statement of Need
 
@@ -29,10 +29,10 @@ MLIPs such as MACE [@batatia2023mace] and benchmarks such as WBM/Matbench Discov
 
 # Architecture and Key Capabilities
 
-1. **Universal FinOps Cascade & Sample-Size Gate (`universal_cascade.py`, `sample_size_planner.py`):** Pure-stdlib routing (`1.72 us/op` single, `8.27 ms`/10k batch; NumPy `10.80 ms`), exact Clopper-Pearson bounds [@clopper1934], Conformal Risk Control [@angelopoulos2024conformal], Kish cluster design-effect inflation, Neyman-Pearson calibration, Ville/Hoeffding e-process drift monitors, and `< 120`-token `compact_agent_digest`.
-2. **Real-Time Physics Interceptor (`physics_interceptor.py`):** `TrajectoryEarlyStopper` (`5x`–`20x` step savings), trapezoidal line-integral non-conservative force gate (`|dE + int F.dx| > tol`), ASE [@larsen2017ase] `RhombusCascadeCalculator`, `@cascade_guard`, and `TamperEvidentHashChainLedger`.
-3. **Vectorized Transport & Epistemic Qualification (`rhombus/transport/`, `epistemic_qualification.py`):** `171.1x` per-edge 3D-tensor outward-rounded `nextafter` segment bounds, `7.0x` faster `csgraph` 3D periodic homology (`not_first_gate`), streaming `v2` composition-bucket overlap auditing (rejecting legacy `v1` SQLite), and bidirectional VASP `INCAR`/`OUTCAR` `LCLIMB=.TRUE.` qualification.
-4. **CI & Deterministic Reproduction (`cli.py`, `reporting.py`, `paper_repro.py`):** Global `--format {json,markdown,sarif}` (SARIF `2.1.0`), `< 140 ms` cold start, and `rhombus reproduce-paper` verifying canonical SHA-256 receipts (`0207`–`0228`) to regenerate Tables 1–5.
+1. **Universal FinOps Cascade & Sample-Size Gate (`universal_cascade.py`, `sample_size_planner.py`):** Pure-stdlib routing (`1.72 us/op` single, `8.27 ms`/10k batch; NumPy `10.80 ms`), exact Clopper-Pearson bounds [@clopper1934], Conformal Risk Control [@angelopoulos2024conformal], Kish cluster design-effect planning approximations alongside conservative independent-cluster Clopper-Pearson upper bounds, Neyman-Pearson calibration, Ville/Hoeffding e-process drift monitors, and `< 120`-token `compact_agent_digest`.
+2. **Real-Time Physics Interceptor (`physics_interceptor.py`):** `TrajectoryEarlyStopper` (`5x`–`20x` step savings with exact triclinic minimum-image steric checks and explicit separation between certified global-Lipschitz bounds and heuristic local-force extrapolation aborts), trapezoidal line-integral non-conservative force gate (`|dE + int F.dx| > tol`), ASE [@larsen2017ase] `RhombusCascadeCalculator`, `@cascade_guard`, and `TamperEvidentHashChainLedger`.
+3. **Vectorized Transport & Epistemic Qualification (`rhombus/transport/`, `epistemic_qualification.py`):** `171.1x` per-edge 3D-tensor outward-rounded `nextafter` segment bounds, `7.0x` faster `csgraph` 3D periodic homology (`not_first_gate`), chunk-streamed $O(|T|)$ `v2` composition-bucket overlap auditing over `.jsonl`/`.jsonl.gz` (rejecting legacy `v1` SQLite), and bidirectional VASP `INCAR`/`OUTCAR` `LCLIMB=.TRUE.` qualification.
+4. **CI & Deterministic Reproduction (`cli.py`, `reporting.py`, `paper_repro.py`):** Global `--format {json,markdown,sarif}` (SARIF `2.1.0`), `< 140 ms` cold start, and `rhombus reproduce-paper` verifying canonical SHA-256 receipts (`0207`–`0228`) to regenerate Tables 1–4 and optionally execute live hardware-attributed Table 5 kernel benchmarks (`run_benchmarks_live=True`).
 
 # Reproducible Benchmarks and Finite-Sample Status
 
