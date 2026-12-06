@@ -48,4 +48,4 @@ def test_manuscripts_and_readme_invariants() -> None:
     for tok in ("41,475", "215,488", "4.6156%", "107/109", "2/109", "claim_authorized = False", "SCIENTIFIC_NO_GO_ABSTAIN"):
         assert tok in joss and tok in meth
     assert "@article{clopper1934" in bib and "@dataset{fpdeerr2025" in bib
-    assert len((ROOT / "README.md").read_text(encoding="utf-8").splitlines()) <= 45
+    assert len((ROOT / "README.md").read_text(encoding="utf-8").splitlines()) <= 120

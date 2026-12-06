@@ -20,7 +20,7 @@ Machine-learning interatomic potentials (MLIPs) and high-throughput crystal scre
 | Profile | Command | Dependencies | Supported Surfaces |
 |:---|:---|:---|:---|
 | **Standard (Full Atomistic)** | `pip install rhombus-materials` | 6 core (`numpy`, `scipy`, `pymatgen`, `ase`, `spglib`, `pyyaml`) | Full CLI & SDK (`audit-neb`, `split-structures`, `segment-bound`, `audit-overlap-v2`, `qualify-vasp-neb`, `cascade-gate`, `reproduce-paper`) |
-| **Zero-Dep Core (`stdlib-core`)** | `pip install --no-deps rhombus-materials` | **0 external deps** (Python 3.11+ stdlib only; matches `action.yml`) | `cascade-gate`, `sample-size-plan`, `audit-trajectory` (non-PBC), `roadmap-status`, `reproduce-paper --no-g0g1-live`, JSON/Markdown/SARIF |
+| **Zero-Dep Core (`stdlib-core`)** | `pip install --no-deps rhombus-materials` | **0 external deps** (Python 3.11+ stdlib only; matches `action.yml`) | `cascade-gate`, `sample-size-plan`, `audit-trajectory` (non-PBC), `roadmap-status`, `reproduce-paper --skip-g0g1-live`, JSON/Markdown/SARIF |
 | **Optional Extras** | `pip install "rhombus-materials[mcp,science,dev]"` | `mcp`, `pydantic`, `pandas`, `scikit-learn`, `pytest`, etc. | Read-only stdio `mcp-serve` server, extended data pipelines, and test suite |
 
 ## Quickstart & Example Usage
