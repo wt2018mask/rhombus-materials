@@ -1,6 +1,6 @@
 """Deterministic paper table reproduction & SHA-256 receipt verifier (0229)."""
 from __future__ import annotations
-import hashlib
+import hashlib, os, platform, sys, time
 from pathlib import Path
 from typing import Any
 from rhombus._safe_io import loads_strict_json, read_regular_nofollow
@@ -28,7 +28,22 @@ def _load(root: Path, k: str) -> tuple[dict[str, Any], str]:
     if not isinstance(doc, dict): raise ValueError(f"RECEIPT_OBJECT_REQUIRED:{k}")
     return doc, obs
 
-def reproduce_paper_tables(repo_root: Path = Path("."), *, run_g0g1_live: bool = True) -> dict[str, Any]:
+def _live_t5(root: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    from rhombus.validation.universal_cascade import decide_universal_cascade_batch, decide_universal_cascade_single, load_frozen_cascade_contract
+    from rhombus.validation.physics_interceptor import audit_trajectory_stream_payload
+    env = {"python": sys.version.split()[0], "platform": platform.platform(), "cpu_count": os.cpu_count()}
+    c = load_frozen_cascade_contract(root / "data/development/universal_cascade_0222_default_contract_v1.json")
+    t0 = time.perf_counter()
+    for _ in range(500): decide_universal_cascade_single(c, item_id="w", fast_score=0.3, fast_uncertainty=0.1)
+    su = (time.perf_counter() - t0) * 1e6 / 500.0
+    b = [{"item_id": f"b-{i}", "fast_score": 0.25, "fast_uncertainty": (i % 100) / 200.0} for i in range(10000)]
+    t1 = time.perf_counter(); decide_universal_cascade_batch(c, b, summary_only=True, force_stdlib=True); pm = (time.perf_counter() - t1) * 1e3
+    st = [{"energy_eV": 2.5 + 0.5 * (0.8 * 0.92 ** s) ** 2, "forces_eV_per_A": [[-(0.8 * 0.92 ** s), 0.0, 0.0], [0.0, 0.0, 0.0]], "positions_A": [[0.8 * 0.92 ** s, 0.0, 0.0], [3.0, 0.0, 0.0]]} for s in range(40)]
+    tr = audit_trajectory_stream_payload({"trajectory_id": "bench", "energy_ceiling_eV": 0.8, "trust_radius_remaining_A": 0.4, "steps": st})
+    return [{"module": "0222 universal_cascade", "metric": "single/10k", "value": f"{su:.2f}us / {pm:.2f}ms(py)", "measurement_mode": "LIVE_EXECUTED_BENCHMARK"}, {"module": "0223 physics_interceptor", "metric": "early-abort", "value": f"{tr['compute_step_speedup_factor']:.1f}x ({tr['early_abort_event']['reason_code']})", "measurement_mode": "LIVE_EXECUTED_BENCHMARK"}], env
+
+
+def reproduce_paper_tables(repo_root: Path = Path("."), *, run_g0g1_live: bool = True, run_benchmarks_live: bool = False) -> dict[str, Any]:
     root = Path(repo_root); docs = {}; hashes = {}
     for k in CANONICAL_RECEIPTS: docs[k], hashes[k] = _load(root, k)
     r07, r10, r12, r16, r28g, r28e = docs["fp_deerr_0207"], docs["fp_deerr_0210"], docs["fp_deerr_0212"], docs["fp_deerr_0216"], docs["wbm_0228_gate0"], docs["wbm_0228_eval"]
@@ -48,4 +63,7 @@ def reproduce_paper_tables(repo_root: Path = Path("."), *, run_g0g1_live: bool =
     h28 = r28e["heldout_eval_one_shot_summary"]; ca28 = r28g["cohort_accounting"]
     t4 = {"observable": r28g["observable"], "total_wbm_rows": ca28["total_wbm_rows"], "excluded_duplicate_prototypes": ca28["excluded_rows"]["unique_prototype_false_duplicates"], "eligible_unique_prototypes": ca28["eligible_unique_prototype_rows"], "heldout_planned_crystals": h28["planned_crystals"], "heldout_disjoint_groups": h28["disjoint_prototype_groups"], "heldout_accepted": h28["accepted_total"], "heldout_coverage": h28["coverage"], "slow_relaxations_avoided_fraction": h28["slow_relaxations_avoided_fraction"], "finops_cost_savings_1to5": h28["finops_cost_savings_vs_always_slow_1to5"], "finops_cost_savings_vs_both": h28["finops_cost_savings_vs_always_both_1to5"], "empirical_risk": h28["empirical_false_accept_risk"], "unfiltered_fast_risk": h28["unfiltered_fast_mace_mp0_risk"], "unfiltered_slow_risk": h28["unfiltered_slow_mace_mpa0_risk"], "u_cp_95": h28["clopper_pearson_95_upper_risk"], "release_gate": r28e["sample_size_readiness_audit"]["release_sample_size_gate"]}
     t5 = [{"module": "0222 universal_cascade", "metric": "single/10k", "value": "1.72us / 8.27ms(py), 10.80ms(np)"}, {"module": "0223 physics_interceptor", "metric": "early-abort", "value": "5x-20x (20.0x infeasible)"}, {"module": "0224 segment_bound", "metric": "tensor/MST", "value": "171.1x / 7.0x"}, {"module": "0225 cli_reporting", "metric": "cold/fmt", "value": "<140ms / JSON,MD,SARIF2.1"}, {"module": "0226 epistemic_qual", "metric": "v2/CI-NEB", "value": "O(|T|) v2 + LCLIMB=.TRUE."}]
-    return {"schema_version": PAPER_REPRO_SCHEMA, "receipts_verified_count": len(hashes), "verified_receipt_sha256": hashes, "table_1_fp_deerr_forensics": t1, "table_2_g0g1_counterexample": t2, "table_3_fp_deerr_selective_and_cascade": t3, "table_4_wbm_large_n_hull_cascade": t4, "table_5_kernel_performance_summary": t5, "claim_authorized": False, "unseen_generalization_claimed": False, "hamiltonian_physics_qualified": False, "scientific_status": "SCIENTIFIC_NO_GO_ABSTAIN"}
+    b_env = None
+    if run_benchmarks_live: t5, b_env = _live_t5(root)
+    else: t5 = [{**r, "measurement_mode": "REFERENCE_RECORDED_BENCHMARK"} for r in t5]
+    return {"schema_version": PAPER_REPRO_SCHEMA, "table_5_benchmark_environment": b_env, "receipts_verified_count": len(hashes), "verified_receipt_sha256": hashes, "table_1_fp_deerr_forensics": t1, "table_2_g0g1_counterexample": t2, "table_3_fp_deerr_selective_and_cascade": t3, "table_4_wbm_large_n_hull_cascade": t4, "table_5_kernel_performance_summary": t5, "claim_authorized": False, "unseen_generalization_claimed": False, "hamiltonian_physics_qualified": False, "scientific_status": "SCIENTIFIC_NO_GO_ABSTAIN"}

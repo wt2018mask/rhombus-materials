@@ -1,0 +1,2 @@
+[console_scripts]
+rhombus = rhombus.cli:main

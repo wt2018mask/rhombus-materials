@@ -144,6 +144,25 @@ def verify_ledger_jsonl_file(path: Path) -> dict[str, Any]:
     }
 
 
+def _mic_triclinic_np(diff: Any, cell: Any) -> Any:
+    b = _np.array(cell, dtype=_np.float64, copy=True)
+    for _ in range(16):
+        ch = False
+        for i in range(3):
+            for j in range(3):
+                if i != j:
+                    dn = float(_np.dot(b[j], b[j]))
+                    if dn > 1e-18:
+                        mu = round(float(_np.dot(b[i], b[j])) / dn)
+                        if mu: b[i] -= mu * b[j]; ch = True
+        if not ch: break
+    sh = _np.array([(i, j, k) for i in (-1, 0, 1) for j in (-1, 0, 1) for k in (-1, 0, 1)], dtype=_np.float64) @ b
+    df = diff @ _np.linalg.inv(b); df -= _np.round(df)
+    flat = ((df @ b)[..., None, :] + sh).reshape(-1, 27, 3)
+    idx = _np.argmin(_np.sum(flat * flat, axis=-1), axis=-1)
+    return flat[_np.arange(len(idx)), idx].reshape(diff.shape)
+
+
 def _min_pair_distance(positions: Any, cell: Any = None, pbc: bool = False) -> float:
     if _np is not None and (pbc or len(positions) > 16):
         pos = _np.asarray(positions, dtype=_np.float64)
@@ -154,11 +173,7 @@ def _min_pair_distance(positions: Any, cell: Any = None, pbc: bool = False) -> f
             return math.inf
         diff = pos[:, None, :] - pos[None, :, :]
         if pbc and cell is not None:
-            lat = _np.asarray(cell, dtype=_np.float64)
-            inv_lat = _np.linalg.inv(lat)
-            dfrac = diff @ inv_lat
-            dfrac -= _np.round(dfrac)
-            diff = dfrac @ lat
+            diff = _mic_triclinic_np(diff, cell)
         d2 = _np.sum(diff * diff, axis=-1)
         _np.fill_diagonal(d2, _np.inf)
         return float(_np.sqrt(_np.min(d2)))
@@ -185,10 +200,7 @@ def _disp_vec(pos_prev: Any, pos_cur: Any, cell: Any = None, pbc: bool = False) 
         p1 = _np.asarray(pos_cur, dtype=_np.float64)
         d = p1 - p0
         if pbc and cell is not None:
-            lat = _np.asarray(cell, dtype=_np.float64)
-            dfrac = d @ _np.linalg.inv(lat)
-            dfrac -= _np.round(dfrac)
-            d = dfrac @ lat
+            d = _mic_triclinic_np(d, cell)
         return d.tolist()
     return [
         [float(pos_cur[i][k]) - float(pos_prev[i][k]) for k in range(3)]
@@ -266,6 +278,7 @@ class TrajectoryEarlyStopper:
     energy_ceiling_eV: float | None = None
     trust_radius_remaining_A: float = 0.50
     min_lipschitz_floor_eV_A: float = 0.05
+    certified_lipschitz_bound_eV_A: float | None = None
     nonconservative_step_tol_eV: float = 0.08
     min_steps_before_lipschitz_prune: int = 2
     cell_A: Sequence[Sequence[float]] | None = None
@@ -327,17 +340,16 @@ class TrajectoryEarlyStopper:
                 )
 
         if self.energy_ceiling_eV is not None and (step_idx + 1) >= self.min_steps_before_lipschitz_prune:
-            lip = max(f_l2, self.min_lipschitz_floor_eV_A)
-            reachable_lb = e_val - lip * self.trust_radius_remaining_A
-            if reachable_lb > self.energy_ceiling_eV:
-                return self._trigger(
-                    "ABORT_LIPSCHITZ_LOWER_BOUND_EXCEEDED",
-                    step_idx,
-                    {
-                        "reachable_energy_lower_bound_eV": round(reachable_lb, 6),
-                        "energy_ceiling_eV": self.energy_ceiling_eV,
-                    },
-                )
+            if self.certified_lipschitz_bound_eV_A is not None:
+                if self.certified_lipschitz_bound_eV_A <= 0.0 or not math.isfinite(self.certified_lipschitz_bound_eV_A):
+                    raise ValueError("POSITIVE_FINITE_CERTIFIED_LIPSCHITZ_BOUND_REQUIRED")
+                lb = e_val - self.certified_lipschitz_bound_eV_A * self.trust_radius_remaining_A
+                if lb > self.energy_ceiling_eV:
+                    return self._trigger("ABORT_LIPSCHITZ_LOWER_BOUND_EXCEEDED", step_idx, {"bound_kind": "CERTIFIED_GLOBAL_LIPSCHITZ", "mathematically_certified_lower_bound": True, "certified_lipschitz_bound_eV_A": self.certified_lipschitz_bound_eV_A, "reachable_energy_lower_bound_eV": round(lb, 6), "energy_ceiling_eV": self.energy_ceiling_eV})
+            else:
+                hb = e_val - max(f_l2, self.min_lipschitz_floor_eV_A) * self.trust_radius_remaining_A
+                if hb > self.energy_ceiling_eV:
+                    return self._trigger("ABORT_HEURISTIC_FORCE_EXTRAPOLATION", step_idx, {"bound_kind": "HEURISTIC_LOCAL_FORCE_EXTRAPOLATION", "mathematically_certified_lower_bound": False, "local_force_l2_eV_A": round(f_l2, 6), "heuristic_energy_extrapolation_eV": round(hb, 6), "energy_ceiling_eV": self.energy_ceiling_eV})
 
         return {
             "action": "CONTINUE",
@@ -491,6 +503,7 @@ def audit_trajectory_stream_payload(doc: Mapping[str, Any]) -> dict[str, Any]:
         max_step_energy_jump_eV=float(doc.get("max_step_energy_jump_eV", 15.0)),
         energy_ceiling_eV=float(doc["energy_ceiling_eV"]) if doc.get("energy_ceiling_eV") is not None else None,
         trust_radius_remaining_A=float(doc.get("trust_radius_remaining_A", 0.50)),
+        certified_lipschitz_bound_eV_A=float(doc["certified_lipschitz_bound_eV_A"]) if doc.get("certified_lipschitz_bound_eV_A") is not None else None,
         nonconservative_step_tol_eV=float(doc.get("nonconservative_step_tol_eV", 0.08)),
         cell_A=doc.get("cell_A"),
         pbc=bool(doc.get("pbc", False)),

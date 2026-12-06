@@ -123,10 +123,32 @@ def _fast_parse_ordered_structure_dict(st_dict: Mapping[str, Any]) -> tuple[list
     )
 
 
+_SH27 = np.array([(i, j, k) for i in (-1, 0, 1) for j in (-1, 0, 1) for k in (-1, 0, 1)], dtype=float)
+
+def _mic_vec_triclinic(lat: np.ndarray, frac_a: np.ndarray, frac_b: np.ndarray) -> np.ndarray:
+    b = np.array(lat, dtype=float, copy=True)
+    for _ in range(16):
+        ch = False
+        for i in range(3):
+            for j in range(3):
+                if i != j:
+                    dn = float(np.dot(b[j], b[j]))
+                    if dn > 1e-18:
+                        mu = round(float(np.dot(b[i], b[j])) / dn)
+                        if mu:
+                            b[i] -= mu * b[j]
+                            ch = True
+        if not ch:
+            break
+    cart = (frac_b - frac_a) @ lat
+    df = cart @ np.linalg.inv(b)
+    df -= np.round(df)
+    cands = (df @ b)[:, None, :] + (_SH27 @ b)[None, :, :]
+    idx = np.argmin(np.sum(cands * cands, axis=-1), axis=-1)
+    return cands[np.arange(len(idx)), idx]
+
 def _mic_disp_fast(lat_a: np.ndarray, frac_a: np.ndarray, frac_b: np.ndarray) -> np.ndarray:
-    dfrac = frac_b - frac_a
-    dfrac -= np.round(dfrac)
-    return np.linalg.norm(dfrac @ lat_a, axis=1)
+    return np.linalg.norm(_mic_vec_triclinic(lat_a, frac_a, frac_b), axis=1)
 
 
 def _extract_pathway_map(doc: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
@@ -284,13 +306,9 @@ def audit_neb_pathways_zero_label(
             raw_acc = 0.0
             perp_acc = 0.0
             for idx in range(1, len(imgs) - 1):
-                dm_f = all_fracs[idx] - all_fracs[idx - 1]
-                dm_f -= np.round(dm_f)
-                dp_f = all_fracs[idx + 1] - all_fracs[idx]
-                dp_f -= np.round(dp_f)
                 lat_mat = all_lats[idx]
-                dm = dm_f @ lat_mat
-                dp = dp_f @ lat_mat
+                dm = _mic_vec_triclinic(lat_mat, all_fracs[idx - 1], all_fracs[idx])
+                dp = _mic_vec_triclinic(lat_mat, all_fracs[idx], all_fracs[idx + 1])
                 tau = dm / (np.linalg.norm(dm) + 1e-15) + dp / (np.linalg.norm(dp) + 1e-15)
                 tn = np.linalg.norm(tau)
                 t_hat = tau / tn if tn > 1e-12 else np.zeros_like(tau)

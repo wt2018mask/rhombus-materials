@@ -72,7 +72,8 @@ def test_early_stopper_achieves_20x_step_savings_on_infeasible_trajectory_and_ca
         "steps": steps,
     })
     assert rep["early_abort_triggered"] is True
-    assert rep["early_abort_event"]["reason_code"] == "ABORT_LIPSCHITZ_LOWER_BOUND_EXCEEDED"
+    assert rep["early_abort_event"]["reason_code"] == "ABORT_HEURISTIC_FORCE_EXTRAPOLATION"
+    assert rep["early_abort_event"]["details"]["mathematically_certified_lower_bound"] is False
     assert rep["steps_evaluated_before_decision"] == 2
     assert rep["compute_step_speedup_factor"] == 20.0
     assert rep["claim_authorized"] is False

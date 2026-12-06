@@ -23,7 +23,7 @@ from typing import Any, Iterable, Mapping, Sequence
 import numpy as np
 from pymatgen.core import Structure
 
-from rhombus._safe_io import iter_regular_lines_nofollow, loads_strict_json, read_regular_nofollow
+from rhombus._safe_io import _open_reg, iter_regular_lines_nofollow, loads_strict_json, read_regular_nofollow
 from rhombus.domain.structure_protocols import (
     CANDIDATE_FINGERPRINT_PROTOCOL_ID,
     NEAR_DUPLICATE_PROTOCOL_ID,
@@ -162,26 +162,39 @@ def audit_streaming_v2_overlap_files(target_json_path: Path, source_jsonl_path: 
     t_recs = t_doc["records"] if isinstance(t_doc, dict) and "records" in t_doc else t_doc
 
     h = hashlib.sha256()
+    class _HashStream:
+        def __init__(self, f, max_b: int) -> None:
+            self._f, self._max, self._n = f, max_b, 0
+        def read(self, size: int = -1) -> bytes:
+            b = self._f.read(65536 if size < 0 else size)
+            if b:
+                self._n += len(b)
+                if self._n > self._max:
+                    raise ValueError("COMPRESSED_SOURCE_STREAM_EXCEEDS_BUDGET")
+                h.update(b)
+            return b
+
     def _iter_frames() -> Iterable[dict[str, Any]]:
         if s_path.name.lower().endswith(".gz"):
-            raw_gz = read_regular_nofollow(s_path, max_bytes=32 * 1024 * 1024, label="gzipped source JSONL")
-            h.update(raw_gz)
-            with gzip.GzipFile(fileobj=io.BytesIO(raw_gz)) as gz:
-                tot = 0
-                for ln_no, raw_ln in enumerate(gz, 1):
-                    tot += len(raw_ln)
-                    if len(raw_ln) > MAX_LINE_BYTES or tot > MAX_STREAM_BYTES:
-                        raise ValueError("DECOMPRESSED_SOURCE_STREAM_EXCEEDS_BUDGET")
-                    if raw_ln.strip():
-                        yield loads_strict_json(raw_ln, context=f"source line {ln_no}")
+            with _open_reg(s_path, 32 * 1024 * 1024, "gzipped source JSONL", FileNotFoundError, "") as raw_f:
+                with gzip.GzipFile(fileobj=_HashStream(raw_f, 32 * 1024 * 1024)) as gz:
+                    tot = 0
+                    for ln_no, raw_ln in enumerate(gz, 1):
+                        tot += len(raw_ln)
+                        if len(raw_ln) > MAX_LINE_BYTES or tot > MAX_STREAM_BYTES:
+                            raise ValueError("DECOMPRESSED_SOURCE_STREAM_EXCEEDS_BUDGET")
+                        if raw_ln.strip():
+                            yield loads_strict_json(raw_ln, context=f"source line {ln_no}")
         else:
             for ln_no, raw_ln in iter_regular_lines_nofollow(s_path, max_source_bytes=MAX_STREAM_BYTES, max_line_bytes=MAX_LINE_BYTES, label="source JSONL"):
                 h.update(raw_ln)
                 if raw_ln.strip():
                     yield loads_strict_json(raw_ln, context=f"source line {ln_no}")
 
-    frames_list = list(_iter_frames())
-    return audit_streaming_v2_composition_overlap(t_recs, frames_list, source_stream_sha256=h.hexdigest())
+    rep = audit_streaming_v2_composition_overlap(t_recs, _iter_frames(), source_stream_sha256=None)
+    rep["source_stream_sha256"] = h.hexdigest()
+    rep["report_canonical_sha256"] = _canon_sha256({k: v for k, v in rep.items() if k != "report_canonical_sha256"})
+    return rep
 
 
 _TOTEN_RE = re.compile(r"free\s+energy\s+TOTEN\s*=\s*([-+]?\d+(?:\.\d+)?(?:[eEdD][-+]?\d+)?)\s*eV")

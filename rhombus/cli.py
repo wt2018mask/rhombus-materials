@@ -14,7 +14,7 @@ import stat
 import sys
 from typing import Sequence
 
-CLI_VERSION = "1.0.0"
+CLI_VERSION = "1.0.1"
 MAX_INPUT_FILE_BYTES = 32 * 1024 * 1024
 
 
