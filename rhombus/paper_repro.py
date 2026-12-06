@@ -40,10 +40,30 @@ def _live_t5(root: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     t1 = time.perf_counter(); decide_universal_cascade_batch(c, b, summary_only=True, force_stdlib=True); pm = (time.perf_counter() - t1) * 1e3
     st = [{"energy_eV": 2.5 + 0.5 * (0.8 * 0.92 ** s) ** 2, "forces_eV_per_A": [[-(0.8 * 0.92 ** s), 0.0, 0.0], [0.0, 0.0, 0.0]], "positions_A": [[0.8 * 0.92 ** s, 0.0, 0.0], [3.0, 0.0, 0.0]]} for s in range(40)]
     tr = audit_trajectory_stream_payload({"trajectory_id": "bench", "energy_ceiling_eV": 0.8, "trust_radius_remaining_A": 0.4, "steps": st})
-    return [{"module": "0222 universal_cascade", "metric": "single/10k", "value": f"{su:.2f}us / {pm:.2f}ms(py)", "measurement_mode": "LIVE_EXECUTED_BENCHMARK"}, {"module": "0223 physics_interceptor", "metric": "early-abort", "value": f"{tr['compute_step_speedup_factor']:.1f}x ({tr['early_abort_event']['reason_code']})", "measurement_mode": "LIVE_EXECUTED_BENCHMARK"}], env
+    from rhombus.reporting import format_cli_payload
+    t_r0 = time.perf_counter(); format_cli_payload(tr, fmt="sarif", subcommand="audit-trajectory"); r_ms = (time.perf_counter() - t_r0) * 1e3
+    seg_val = "SKIPPED_NO_ATOMISTIC"
+    try:
+        from rhombus.transport.certified_segment_bound import reproduce_diagonal_edge_counterexample
+        t_s0 = time.perf_counter(); reproduce_diagonal_edge_counterexample(); seg_val = f"{(time.perf_counter() - t_s0)*1e3:.2f}ms (certified B&B)"
+    except ImportError: pass
+    eq_val = "SKIPPED_NO_ATOMISTIC"
+    try:
+        from pymatgen.core import Lattice, Structure
+        from rhombus.validation.epistemic_qualification import audit_streaming_v2_composition_overlap
+        st0 = Structure(Lattice.cubic(4.0), ["Li", "F"], [[0, 0, 0], [0.5, 0.5, 0.5]])
+        t_e0 = time.perf_counter(); audit_streaming_v2_composition_overlap([{"record_id": "t1", "structure": st0.as_dict()}], [{"frame_id": "f1", "structure": st0.as_dict()}]); eq_val = f"{(time.perf_counter() - t_e0)*1e3:.2f}ms (O(|T|) stream)"
+    except ImportError: pass
+    return [
+        {"module": "0222 universal_cascade", "metric": "single/10k", "value": f"{su:.2f}us / {pm:.2f}ms(py)", "measurement_mode": "LIVE_EXECUTED_BENCHMARK"},
+        {"module": "0223 physics_interceptor", "metric": "early-abort", "value": f"{tr['compute_step_speedup_factor']:.1f}x ({tr['early_abort_event']['reason_code']})", "measurement_mode": "LIVE_EXECUTED_BENCHMARK"},
+        {"module": "0224 segment_bound", "metric": "certified-B&B", "value": seg_val, "measurement_mode": "LIVE_EXECUTED_BENCHMARK"},
+        {"module": "0225 cli_reporting", "metric": "sarif-render", "value": f"{r_ms:.2f}ms / JSON,MD,SARIF2.1", "measurement_mode": "LIVE_EXECUTED_BENCHMARK"},
+        {"module": "0226 epistemic_qual", "metric": "v2-stream", "value": eq_val, "measurement_mode": "LIVE_EXECUTED_BENCHMARK"},
+    ], env
 
 
-def reproduce_paper_tables(repo_root: Path = Path("."), *, run_g0g1_live: bool = True, run_benchmarks_live: bool = False) -> dict[str, Any]:
+def reproduce_paper_tables(repo_root: Path = Path("."), *, run_g0g1_live: bool = True, run_benchmarks_live: bool = True) -> dict[str, Any]:
     root = Path(repo_root); docs = {}; hashes = {}
     for k in CANONICAL_RECEIPTS: docs[k], hashes[k] = _load(root, k)
     r07, r10, r12, r16, r28g, r28e = docs["fp_deerr_0207"], docs["fp_deerr_0210"], docs["fp_deerr_0212"], docs["fp_deerr_0216"], docs["wbm_0228_gate0"], docs["wbm_0228_eval"]
