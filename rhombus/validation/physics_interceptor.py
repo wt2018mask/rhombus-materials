@@ -345,7 +345,7 @@ class TrajectoryEarlyStopper:
                     raise ValueError("POSITIVE_FINITE_CERTIFIED_LIPSCHITZ_BOUND_REQUIRED")
                 lb = e_val - self.certified_lipschitz_bound_eV_A * self.trust_radius_remaining_A
                 if lb > self.energy_ceiling_eV:
-                    return self._trigger("ABORT_LIPSCHITZ_LOWER_BOUND_EXCEEDED", step_idx, {"bound_kind": "CERTIFIED_GLOBAL_LIPSCHITZ", "mathematically_certified_lower_bound": True, "certified_lipschitz_bound_eV_A": self.certified_lipschitz_bound_eV_A, "reachable_energy_lower_bound_eV": round(lb, 6), "energy_ceiling_eV": self.energy_ceiling_eV})
+                    return self._trigger("ABORT_LIPSCHITZ_LOWER_BOUND_EXCEEDED", step_idx, {"bound_kind": "CERTIFIED_GLOBAL_LIPSCHITZ", "bound_source": "CALLER_SUPPLIED_ASSUMPTION_UNVERIFIED_BY_RHOMBUS", "conditional_on_caller_bound": True, "mathematically_certified_lower_bound": True, "certified_lipschitz_bound_eV_A": self.certified_lipschitz_bound_eV_A, "reachable_energy_lower_bound_eV": round(lb, 6), "energy_ceiling_eV": self.energy_ceiling_eV})
             else:
                 hb = e_val - max(f_l2, self.min_lipschitz_floor_eV_A) * self.trust_radius_remaining_A
                 if hb > self.energy_ceiling_eV:

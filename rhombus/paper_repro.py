@@ -31,7 +31,8 @@ def _load(root: Path, k: str) -> tuple[dict[str, Any], str]:
 def _live_t5(root: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     from rhombus.validation.universal_cascade import decide_universal_cascade_batch, decide_universal_cascade_single, load_frozen_cascade_contract
     from rhombus.validation.physics_interceptor import audit_trajectory_stream_payload
-    env = {"python": sys.version.split()[0], "platform": platform.platform(), "cpu_count": os.cpu_count()}
+    import importlib.metadata as _im
+    env = {"python": sys.version.split()[0], "platform": platform.platform(), "processor": platform.processor(), "cpu_count": os.cpu_count(), "numpy": _im.version("numpy") if "numpy" in sys.modules else None}
     c = load_frozen_cascade_contract(root / "data/development/universal_cascade_0222_default_contract_v1.json")
     t0 = time.perf_counter()
     for _ in range(500): decide_universal_cascade_single(c, item_id="w", fast_score=0.3, fast_uncertainty=0.1)

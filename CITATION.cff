@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use Rhombus in your research, please cite it as below."
 title: "Rhombus: Fail-Closed Scientific Evidence Verification, Real-Time Physics Interception, and Certified Two-Stage FinOps Cascade Routing"
-version: "1.0.3"
+version: "1.0.4"
 date-released: "2026-12-06"
 license: Apache-2.0
 repository-code: "https://github.com/wt2018mask/rhombus-materials"

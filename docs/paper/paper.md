@@ -21,7 +21,7 @@ bibliography: paper.bib
 
 # Summary
 
-`Rhombus` (`v1.0.3`, Apache-2.0) is a fail-closed Python verification SDK, CLI (`rhombus`), GitHub Action (`action.yml`), and read-only `stdio` MCP server for computational materials science and agentic workflows. It combines zero-label dataset forensics, leak-free crystal splitting, a certified two-stage fast-to-slow FinOps cascade router with exact Clopper-Pearson and Conformal Risk Control bounds, a real-time physics trajectory interceptor with non-conservative force detection and SHA-256 hash-chained ledgers, and C-vectorized outward-rounded interval segment and 3D periodic homology kernels.
+`Rhombus` (`v1.0.4`, Apache-2.0) is a fail-closed Python verification SDK, CLI (`rhombus`), GitHub Action (`action.yml`), and read-only `stdio` MCP server for computational materials science and agentic workflows. It combines zero-label dataset forensics, leak-free crystal splitting, a certified two-stage fast-to-slow FinOps cascade router with exact Clopper-Pearson and Conformal Risk Control bounds, a real-time physics trajectory interceptor with non-conservative force detection and SHA-256 hash-chained ledgers, and C-vectorized outward-rounded interval segment and 3D periodic homology kernels.
 
 # Statement of Need
 
